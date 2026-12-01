@@ -160,19 +160,19 @@ namespace NYPLabOdev
 
                         if (turSecim == "1")
                             yeniCihaz = new Lamba(yeniKimlik, yeniAd.Trim());
-                        else if (turSecim == "2")
-                            yeniCihaz = new Klima(yeniKimlik, yeniAd.Trim());
-                        else if (turSecim == "3")
-                            yeniCihaz = new GuvenlikSistemi(yeniKimlik, yeniAd.Trim());
-                        else
-                        {
-                            Console.WriteLine("Geçersiz cihaz türü.");
-                            break;
-                        }
-
-                        cihazlar.Add(yeniCihaz);
-                        Console.WriteLine("Yeni cihaz eklendi.");
+                    else if (turSecim == "2")
+                        yeniCihaz = new Klima(yeniKimlik, yeniAd.Trim());
+                    else if (turSecim == "3")
+                        yeniCihaz = new GuvenlikSistemi(yeniKimlik, yeniAd.Trim());
+                    else
+                    {
+                        Console.WriteLine("Geçersiz cihaz türü.");
                         break;
+                    }
+
+                    cihazlar.Add(yeniCihaz);
+                    Console.WriteLine("Yeni cihaz eklendi.");
+                    break;
 
                     case "3":
                         Console.Write("Açılacak cihaz kimliği: ");
@@ -274,12 +274,12 @@ namespace NYPLabOdev
                         }
                         break;
 
-                    case "0":
-                        return;
+                        case "0":
+                            return;
 
-                    default:
-                        Console.WriteLine("Geçersiz seçim.");
-                        break;
+                        default:
+                            Console.WriteLine("Geçersiz seçim.");
+                            break;
                 }
             }
         }
