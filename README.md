@@ -10,3 +10,20 @@ Her cihaz türünün kendine özgü özellikleri ve kuralları vardır: `Lamba` 
 
 ### `IAyarlanabilir` neden yalnızca `Lamba` ve `Klima`da kullanıldı?
 `Lamba` ve `Klima` çalışma sırasında değeri değiştirilebilen (parlaklık ve hedef sıcaklık) cihazlardır; bu ortak yetenek `IAyarlanabilir` arayüzü ile ifade edilmiştir. `GuvenlikSistemi` ise ayarlanabilir bir değere sahip olmadığı için bu arayüzü uygulamamıştır. Böylece menüde `is IAyarlanabilir` kontrolüyle ayarlanabilir olmayan cihazlar kolayca ayırt edilebilmektedir.
+
+## Hafta 3 - Bildirim Sistemi ve Tasarım Notları
+
+### `CihazYoneticisi` neden oluşturuldu?
+Hafta 2'de `Program` sınıfı hem kullanıcı menüsünü yönetiyor hem de cihaz listesini tutup ekleme, bulma, açma, kapatma ve ayarlama işlemlerini yapıyordu. Hafta 3'te bu iş mantığı `CihazYoneticisi` sınıfına taşınarak `Program` sınıfının yalnızca menü ve kullanıcı girdileriyle ilgilenmesi sağlandı.
+
+### `CihazYoneticisi` neden doğrudan `KonsolBildirimServisi`ne bağlı değildir?
+Doğrudan `KonsolBildirimServisi`ne bağlı olsaydı ileride SMS, e-posta gibi farklı bir bildirim yöntemi eklemek istediğimizde `CihazYoneticisi` sınıfını değiştirmemiz gerekirdi. `IBildirimServisi` arayüzü üzerinden çalışması sayesinde bildirim yöntemi değişse bile `CihazYoneticisi` koduna dokunulmaz.
+
+### Bildirim servisi neden constructor üzerinden verilmektedir?
+Bağımlılığın `CihazYoneticisi` içinde `new` ile oluşturulması yerine constructor üzerinden dışarıdan verilmesi (Dependency Injection) sınıfın hangi somut bildirim servisini kullandığını bilmesini engeller. Böylece farklı bir `IBildirimServisi` implementasyonu `Program` tarafında tek satırda değiştirilebilir.
+
+### Kullanılan SOLID prensipleri nelerdir? Kullanım amaçları nelerdir?
+- **Single Responsibility Principle (SRP):** `Program` sadece menüyü, `CihazYoneticisi` cihaz işlemlerini, `KonsolBildirimServisi` bildirim göndermeyi, `Lamba`/`Klima`/`GuvenlikSistemi` ise yalnızca kendi durum ve davranışlarını yönetir.
+- **Open/Closed Principle (OCP):** Yeni bir bildirim servisi (`IBildirimServisi`) veya yeni bir cihaz türü (`Cihaz`) eklendiğinde mevcut `CihazYoneticisi` sınıfında değişiklik yapmaya gerek kalmaz.
+- **Interface Segregation Principle (ISP):** `IAyarlanabilir` arayüzü yalnızca ayarlanabilen `Lamba` ve `Klima` sınıflarına uygulanmış, `GuvenlikSistemi` gereksiz metotları uygulamaya zorlanmamıştır.
+- **Dependency Inversion Principle (DIP):** `CihazYoneticisi`, somut `KonsolBildirimServisi` sınıfına değil, soyut `IBildirimServisi` arayüzüne bağımlıdır.
